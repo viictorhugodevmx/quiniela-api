@@ -1,11 +1,13 @@
-import dotenv from 'dotenv';
-
 import { app } from './app';
+import { connectDatabase } from './config/database';
+import { env } from './config/env';
 
-dotenv.config();
+async function bootstrap(): Promise<void> {
+  await connectDatabase();
 
-const port = Number(process.env.PORT) || 3000;
+  app.listen(env.port, () => {
+    console.log(`Quiniela API running on http://localhost:${env.port}`);
+  });
+}
 
-app.listen(port, () => {
-  console.log(`Quiniela API running on http://localhost:${port}`);
-});
+bootstrap();
