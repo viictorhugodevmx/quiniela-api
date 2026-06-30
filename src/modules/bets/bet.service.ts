@@ -90,3 +90,19 @@ export async function createBet(input: CreateBetInput): Promise<SafeBet> {
 
   return sanitizeBet(bet);
 }
+
+export async function getMyBet(userId: string): Promise<SafeBet> {
+  if (!Types.ObjectId.isValid(userId)) {
+    throw new Error('INVALID_USER_ID');
+  }
+
+  const bet = await BetModel.findOne({
+    userId
+  });
+
+  if (!bet) {
+    throw new Error('BET_NOT_FOUND');
+  }
+
+  return sanitizeBet(bet);
+}

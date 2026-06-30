@@ -2,7 +2,7 @@ import { Router } from 'express';
 
 import { authMiddleware } from '../../shared/middlewares/auth.middleware';
 import type { AuthRequest } from '../../shared/types/auth.types';
-import { createBet } from './bet.service';
+import { createBet, getMyBet } from './bet.service';
 
 export const betRoutes = Router();
 
@@ -61,6 +61,34 @@ betRoutes.post('/', authMiddleware, async (req: AuthRequest, res) => {
     if (message === 'USER_ALREADY_HAS_BET') {
       return res.status(409).json({
         message: 'User already has a bet'
+      });
+    }
+
+    return res.status(500).json({
+      message: 'Internal server error'
+    });
+  }
+});
+
+betRoutes.get('/me', authMiddleware, async (req: AuthRequest, res) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({
+        message: 'Unauthorized'
+      });
+    }
+
+    const bet = await getMyBet(req.user.id);
+
+    return res.status(200).json({
+      bet
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'UNKNOWN_ERROR';
+
+    if (message === 'BET_NOT_FOUND') {
+      return res.status(404).json({
+        message: 'Bet not found'
       });
     }
 
