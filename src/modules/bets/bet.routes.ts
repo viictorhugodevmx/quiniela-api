@@ -2,9 +2,23 @@ import { Router } from 'express';
 
 import { authMiddleware } from '../../shared/middlewares/auth.middleware';
 import type { AuthRequest } from '../../shared/types/auth.types';
-import { createBet, getMyBet } from './bet.service';
+import { createBet, getMyBet, listPublicBets } from './bet.service';
 
 export const betRoutes = Router();
+
+betRoutes.get('/', async (_req, res) => {
+  try {
+    const bets = await listPublicBets();
+
+    return res.status(200).json({
+      bets
+    });
+  } catch {
+    return res.status(500).json({
+      message: 'Internal server error'
+    });
+  }
+});
 
 betRoutes.post('/', authMiddleware, async (req: AuthRequest, res) => {
   try {

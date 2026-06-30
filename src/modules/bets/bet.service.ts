@@ -18,6 +18,19 @@ interface SafeBet {
   amount: BetAmount;
 }
 
+interface PublicBet {
+  id: string;
+  matchName: string;
+  goalHalf: GoalHalf;
+  minute: number;
+  amount: BetAmount;
+  participant: {
+    id: string;
+    name: string;
+    email: string;
+  };
+}
+
 function sanitizeBet(bet: {
   _id: unknown;
   userId: unknown;
@@ -105,4 +118,31 @@ export async function getMyBet(userId: string): Promise<SafeBet> {
   }
 
   return sanitizeBet(bet);
+}
+
+export async function listPublicBets(): Promise<PublicBet[]> {
+  const bets = await BetModel.find()
+    .populate('userId', 'name email')
+    .sort({ createdAt: -1 });
+
+  return bets.map((bet) => {
+    const user = bet.userId as unknown as {
+      _id: unknown;
+      name: string;
+      email: string;
+    };
+
+    return {
+      id: String(bet._id),
+      matchName: bet.matchName,
+      goalHalf: bet.goalHalf,
+      minute: bet.minute,
+      amount: bet.amount,
+      participant: {
+        id: String(user._id),
+        name: user.name,
+        email: user.email
+      }
+    };
+  });
 }
