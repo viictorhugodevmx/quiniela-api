@@ -30,21 +30,6 @@ Crear una API REST para:
 Base de datos sugerida
 mongodb://localhost:27017/quiniela_mexico
 
-EOF
 
 
----
 
-## 4. Crear `.gitignore` del backend
-
-```bash id="bgtchc"
-cat > app-00-quiniela-mexico/quiniela-api/.gitignore <<'EOF'
-node_modules
-dist
-.env
-.env.local
-coverage
-.DS_Store
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
