@@ -5,6 +5,7 @@ import morgan from 'morgan';
 
 import { authRoutes } from './modules/auth/auth.routes';
 import { betRoutes } from './modules/bets/bet.routes';
+import { matchRoutes } from './modules/match/match.routes';
 import { healthRoutes } from './routes/health.routes';
 
 export const app = express();
@@ -17,3 +18,4 @@ app.use(express.json());
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/bets', betRoutes);
+app.use('/api/match', matchRoutes);

@@ -9,7 +9,12 @@ curl -s "$BASE_URL/api/health"
 echo
 echo
 
-echo "2) Login demo user"
+echo "2) Match config"
+curl -s "$BASE_URL/api/match"
+echo
+echo
+
+echo "3) Login demo user"
 LOGIN_RESPONSE=$(curl -s -X POST "$BASE_URL/api/auth/login" \
   -H "Content-Type: application/json" \
   -d '{
@@ -22,24 +27,24 @@ TOKEN=$(node -e "const data = JSON.parse(process.argv[1]); console.log(data.toke
 echo "Token generated OK"
 echo
 
-echo "3) Auth me"
+echo "4) Auth me"
 curl -s "$BASE_URL/api/auth/me" \
   -H "Authorization: Bearer $TOKEN"
 echo
 echo
 
-echo "4) Public bets"
+echo "5) Public bets"
 curl -s "$BASE_URL/api/bets"
 echo
 echo
 
-echo "5) My bet"
+echo "6) My bet"
 curl -s "$BASE_URL/api/bets/me" \
   -H "Authorization: Bearer $TOKEN"
 echo
 echo
 
-echo "6) Duplicate bet validation"
+echo "7) Duplicate bet validation"
 curl -s -X POST "$BASE_URL/api/bets" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" \
