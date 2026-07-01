@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "seed": "ts-node-dev --respawn --transpile-only src/scripts/seed.ts"
   },
   "keywords": [
     "node",
@@ -23,8 +24,8 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.7.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.1",
     "morgan": "^1.10.1"
   },
   "devDependencies": {
